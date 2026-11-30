@@ -30,3 +30,21 @@ local or in an artifact service and must not be committed.
 
 An experiment that reveals a framework bug should receive two changes: a general fix and regression
 test in Flow Forecast, followed by the smallest necessary adapter/config update in Water.
+
+## Relationship to snow-science-nlp
+
+`snow-science-nlp` (github.com/isaacmg/snow-science-nlp, Python package `snowsci`) is a private
+sibling repository for snow and avalanche work, usually checked out next to this one. Snowpack
+drives spring streamflow, so the two projects use overlapping public data. Before adding or
+changing code that fetches or scrapes an external source, check `src/snowsci/sources/` there if
+you have access to it.
+
+- Already in both, so do not add a third implementation: ASOS via the Iowa Environmental Mesonet
+  (`weather_scraping_functions.py` here, `sources/iem_asos.py` there) and SNOTEL via NRCS AWDB
+  (`awdb_functions.py` here, `sources/snotel.py` there).
+- Public sources fetched only there include National Weather Service forecasts and observations,
+  avalanche center forecasts, ACIS climate records, CDEC stations and Open-Meteo.
+- If a source already exists there, stop and tell the user before writing a second fetcher. This
+  list can go stale: check the files.
+- This repository is public and that one is not. Do not copy data or code from it into this
+  repository unless the user asks.
